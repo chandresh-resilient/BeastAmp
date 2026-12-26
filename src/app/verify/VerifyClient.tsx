@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import {
   verifySerialCode,
+  isGlobalVerificationEnabled,
   type VerificationResult,
 } from "@/lib/verifyProduct";
 import { BRAND } from "@/data/productData";
@@ -29,6 +30,8 @@ export default function VerifyClient() {
   const [result, setResult] = useState<VerificationResult | null>(null);
   const [errorMsg, setErrorMsg] = useState("");
 
+  const globalLive = isGlobalVerificationEnabled();
+
   const runCheck = useCallback(async (raw: string) => {
     const trimmed = raw.trim();
     if (!trimmed) {
@@ -38,9 +41,18 @@ export default function VerifyClient() {
     setErrorMsg("");
     setLoading(true);
     setResult(null);
-    const res = await verifySerialCode(trimmed);
-    setResult(res);
-    setLoading(false);
+    try {
+      const res = await verifySerialCode(trimmed);
+      setResult(res);
+    } catch (err) {
+      setErrorMsg(
+        err instanceof Error
+          ? err.message
+          : "Could not reach the verification server. Please try again in a moment."
+      );
+    } finally {
+      setLoading(false);
+    }
   }, []);
 
   // Auto-run if user arrived by scanning a QR link like /verify?code=BA-BB-2026-001
@@ -74,7 +86,11 @@ export default function VerifyClient() {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-mono font-bold">
             <Info className="w-3.5 h-3.5" />
-            <span>Batch 001 QR Codes Active — Enter 12-Digit Code (Spaces Optional) or Scan Sticker</span>
+            <span>
+              {globalLive
+                ? "Live Global Registry Active — Single-Scan Protection Across All Devices"
+                : "Batch 001 Local Check — Add Supabase Keys for Cross-Device Single-Scan Sync"}
+            </span>
           </div>
         </div>
 
@@ -219,25 +235,36 @@ export default function VerifyClient() {
                 <h2 className="font-display text-2xl sm:text-3xl font-bold uppercase mt-0.5">
                   {result.status === "authentic" && "Authentic Product Confirmed"}
                   {result.status === "warning_duplicate" &&
-                    "Caution: Multiple Scans Detected"}
+                    (result.previousScans === 1
+                      ? "Genuine Barcode — Scanned Previously Only Once"
+                      : `Genuine Barcode — Scanned Previously ${result.previousScans} Times`)}
                   {result.status === "invalid" && "Warning: Code Not Recognized"}
                 </h2>
                 <p className="text-sm text-white/90 mt-1 max-w-xl">
-                {result.status === "authentic" &&
-                  (result.isDemoPreview
-                    ? `Demo scan verified for ${result.productName} (${result.flavor}).`
-                    : `Authentic ${result.productName} (${result.flavor}) confirmed in our Batch 001 registry.`)}
-                {result.status === "warning_duplicate" &&
-                  `This code has been checked ${result.scanCount} times. Please inspect your safety seal carefully before consuming.`}
-                {result.status === "invalid" &&
-                  "This code does not match any active record in our Batch 001 registry. Do not consume until confirmed by our safety team."}
+                  {result.status === "authentic" &&
+                    (result.isDemoPreview
+                      ? `Demo scan verified for ${result.productName} (${result.flavor}).`
+                      : `First-time verified scan for authentic ${result.productName} (${result.flavor}) in our Batch 001 registry.`)}
+                  {result.status === "warning_duplicate" &&
+                    (result.previousScans === 1
+                      ? `This product barcode is genuine, but the same barcode has been scanned previously only once${result.firstScannedAt ? ` (first scanned on ${result.firstScannedAt})` : ""}. If you did not scan it earlier, check the tamper seal carefully before consuming.`
+                      : `This product barcode is genuine, but the same barcode has been scanned previously ${result.previousScans} times${result.firstScannedAt ? ` (first scanned on ${result.firstScannedAt})` : ""}. Please inspect your safety seal carefully before consuming.`)}
+                  {result.status === "invalid" &&
+                    "This code does not match any active record in our Batch 001 registry. Do not consume until confirmed by our safety team."}
                 </p>
               </div>
             </div>
 
             {result.status === "authentic" && (
               <span className="self-start sm:self-center px-3.5 py-1.5 rounded-full bg-white text-emerald-800 text-xs font-mono font-bold whitespace-nowrap shadow">
-                {result.isDemoPreview ? "Demo Authentic" : "Verified Genuine"}
+                {result.isDemoPreview ? "Demo Authentic" : "1st Verified Scan"}
+              </span>
+            )}
+            {result.status === "warning_duplicate" && (
+              <span className="self-start sm:self-center px-3.5 py-1.5 rounded-full bg-white text-amber-800 text-xs font-mono font-bold whitespace-nowrap shadow">
+                {result.previousScans === 1
+                  ? "Scanned 1 Time Before"
+                  : `Scanned ${result.previousScans} Times Before`}
               </span>
             )}
           </div>
@@ -253,6 +280,9 @@ export default function VerifyClient() {
                 { label: "Mfd / Exp", value: `${result.mfgDate} / ${result.expDate}`, mono: true },
                 { label: "Manufacturer", value: result.manufacturer },
                 { label: "FSSAI License", value: result.fssai, mono: true },
+                ...(result.firstScannedAt
+                  ? [{ label: "First Scanned", value: result.firstScannedAt, mono: true }]
+                  : []),
               ].map((row) => (
                 <div
                   key={row.label}
@@ -306,6 +336,13 @@ export default function VerifyClient() {
                   ))}
                 </div>
               </div>
+            )}
+
+            {/* Local Tracking Notice when Supabase env vars are not configured yet */}
+            {result.status !== "invalid" && result.isLocalTrackingOnly && !result.isDemoPreview && (
+              <p className="text-[11px] font-mono text-slate-500 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5">
+                Note: Repeat-scan history is currently tracked on <strong>this browser/device only</strong>. Configure <code>NEXT_PUBLIC_SUPABASE_URL</code> &amp; <code>NEXT_PUBLIC_SUPABASE_ANON_KEY</code> (see <code>supabase/README.md</code>) to enable global single-scan enforcement across all phones worldwide.
+              </p>
             )}
 
             {/* Report / Reset Actions */}
