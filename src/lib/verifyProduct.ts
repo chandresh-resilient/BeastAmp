@@ -252,7 +252,10 @@ export async function verifySerialCode(rawInput: string): Promise<VerificationRe
     const hash = await sha256Hex(BATCH_001_CODE_SALT + compactDigits);
 
     // 2a. Global Supabase atomic RPC (when env vars are configured)
-    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim().replace(/\/$/, "");
+    // Strip trailing slashes AND any trailing `/rest/v1` (Supabase's new Data API page includes it).
+    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim()
+      .replace(/\/+$/, "")
+      .replace(/\/rest\/v1$/i, "");
     const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim();
 
     if (supabaseUrl && supabaseAnonKey) {

@@ -15,7 +15,7 @@ In your Supabase Dashboard → **SQL Editor**:
 
 ## Step 3 — Add your Supabase keys to the website
 1. In your Supabase Dashboard:
-   - **API URL (`NEXT_PUBLIC_SUPABASE_URL`):** **Project Settings → Data API** → copy **API URL** (`https://xxxxxxxx.supabase.co`).
+   - **API URL (`NEXT_PUBLIC_SUPABASE_URL`):** **Project Settings → Data API** → copy **API URL** (`https://xxxxxxxx.supabase.co` — with or without `/rest/v1`, both work automatically).
    - **Public key (`NEXT_PUBLIC_SUPABASE_ANON_KEY`):** **Project Settings → API Keys** → copy your **Publishable key** (`sb_publishable_...`), **or** switch to the **Legacy anon, service_role API keys** tab and copy the **`anon` `public`** key (`eyJ...`). Both work automatically! *(Never use the `secret` / `service_role` key in the browser.)*
 2. For local testing, copy [`.env.example`](../.env.example) to `.env.local` and paste those two values:
    ```env
