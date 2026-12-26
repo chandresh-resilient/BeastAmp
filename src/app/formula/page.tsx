@@ -3,6 +3,7 @@ import Link from "next/link";
 import { FlaskConical, ArrowLeft, ShieldCheck, CheckCircle2, ArrowRight } from "lucide-react";
 import IntensityMeters from "@/components/IntensityMeters";
 import IngredientExplorer from "@/components/IngredientExplorer";
+import BeastBMark from "@/components/BeastBMark";
 import { BRAND } from "@/data/productData";
 
 export const metadata = {
@@ -34,8 +35,13 @@ export default function FormulaPage() {
               Open-Label Science Breakdown
             </span>
             <h1 className="font-display text-4xl sm:text-6xl font-bold uppercase text-white tracking-tight">
-              The Complete {BRAND.name}
-              {BRAND.tm} Formula
+              The Complete{" "}
+              <span className="inline-flex items-baseline whitespace-nowrap">
+                <BeastBMark inline className="h-[1.05em] w-auto" />
+                <span className="sr-only">B</span>
+                <span>EAST AMP™</span>
+              </span>{" "}
+              Formula
             </h1>
             <p className="text-base sm:text-lg text-slate-300 leading-relaxed">
               No proprietary blends hiding behind a single total weight. Every single 10 g scoop delivers transparent, balanced dosages designed for clean energy, laser focus, muscle pumps, and endurance output.
@@ -82,7 +88,7 @@ export default function FormulaPage() {
               Active Ingredient Explorer &amp; Nutrition Panel
             </h2>
             <p className="text-slate-600 text-base">
-              Toggle between the interactive ingredient breakdown, the clinical Nutrition Facts table, and the full pre-launch packaging proof.
+              Toggle between the interactive ingredient breakdown, the clinical Nutrition Facts table, and the full packaging label.
             </p>
           </div>
           <IngredientExplorer />
@@ -96,7 +102,7 @@ export default function FormulaPage() {
             Ready For Batch 001?
           </h2>
           <p className="text-slate-300 text-base">
-            Join the launch list to get notified when direct ordering opens, or preview our anti-counterfeit QR verification flow.
+            Join the launch list to get notified when direct ordering opens, or verify your tub with our anti-counterfeit QR check.
           </p>
           <div className="flex flex-wrap justify-center gap-3.5 pt-1">
             <Link

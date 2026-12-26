@@ -3,6 +3,7 @@ import { Inter, Chakra_Petch, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import FloatingThemeSwitcher from "@/components/FloatingThemeSwitcher";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { BRAND } from "@/data/productData";
 
@@ -91,6 +92,7 @@ export default function RootLayout({
           <Navbar />
           <main className="flex-1">{children}</main>
           <Footer />
+          <FloatingThemeSwitcher />
         </ThemeProvider>
       </body>
     </html>

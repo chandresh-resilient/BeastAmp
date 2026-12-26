@@ -21,43 +21,46 @@ import WaitlistForm from "@/components/WaitlistForm";
 import FaqAccordion from "@/components/FaqAccordion";
 import HeroBackdrop from "@/components/HeroBackdrop";
 import TubShowcase from "@/components/TubShowcase";
-import ThemeToggle from "@/components/ThemeToggle";
 import BeastModeControls from "@/components/BeastModeControls";
+import BeastBMark from "@/components/BeastBMark";
+import HeroReveal from "@/components/HeroReveal";
+import ThemeMonsterPanel from "@/components/ThemeMonsterPanel";
 import { BRAND, USAGE_STEPS, UPCOMING_FLAVORS } from "@/data/productData";
 
 export default function HomePage() {
   return (
     <div className="flex flex-col">
       {/* 1. HERO SECTION */}
-      <section className="relative overflow-hidden bg-[#050810] border-b border-white/10">
+      <section className="relative overflow-hidden bg-[#050810] border-b border-white/10 min-h-[600px] lg:min-h-[680px] flex items-center">
         {/* Dual-Theme Animated Atmospheric Backdrop + Rising Embers */}
         <HeroBackdrop />
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-16 lg:pt-16 lg:pb-22">
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-16 lg:pt-16 lg:pb-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 items-center">
-            {/* Left: Crisp Readable Hero Copy sitting over the open LEFT-side Gorilla vs Godzilla / Lava Titan animation */}
-            <div className="order-1 lg:col-span-7 space-y-6 rounded-3xl lg:p-8 lg:bg-black/38 lg:backdrop-blur-[6px] lg:border lg:border-white/10 lg:shadow-2xl">
-              <div className="flex flex-wrap items-center gap-3">
-                <div
-                  className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border text-xs font-mono font-bold uppercase tracking-[0.16em] backdrop-blur-md"
-                  style={{
-                    backgroundColor: "color-mix(in srgb, var(--accent-primary) 18%, transparent)",
-                    borderColor: "var(--border-accent)",
-                    color: "var(--accent-text)",
-                  }}
-                >
-                  <Zap className="w-3.5 h-3.5" style={{ color: "var(--accent-secondary)" }} />
-                  <span>Turn On Beast Mode • {BRAND.flavor}</span>
-                </div>
-                <div className="md:hidden">
-                  <ThemeToggle />
-                </div>
+            {/* Left: Crisp Readable Hero Copy (reveals after 1.5s so visitor enjoys full background animation first) */}
+            <HeroReveal
+              delayMs={1500}
+              className="order-1 lg:col-span-7 space-y-6 rounded-3xl lg:p-8 lg:bg-black/26 lg:backdrop-blur-[3px] lg:border lg:border-white/10 lg:shadow-2xl"
+            >
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border text-xs font-mono font-bold uppercase tracking-[0.16em] backdrop-blur-md"
+                style={{
+                  backgroundColor: "color-mix(in srgb, var(--accent-primary) 18%, transparent)",
+                  borderColor: "var(--border-accent)",
+                  color: "var(--accent-text)",
+                }}
+              >
+                <Zap className="w-3.5 h-3.5" style={{ color: "var(--accent-secondary)" }} />
+                <span>Turn On Beast Mode • {BRAND.flavor}</span>
               </div>
 
               <h1 className="font-display text-5xl sm:text-6xl lg:text-7xl font-bold uppercase tracking-tight leading-[0.95] text-white drop-shadow-[0_4px_18px_rgba(0,0,0,0.9)]">
                 Turn On{" "}
-                <span className="theme-text-grad amp-glow-text">
-                  Beast Mode.
+                <span className="inline-flex items-baseline whitespace-nowrap">
+                  <BeastBMark inline className="h-[1.06em] w-auto" />
+                  <span className="sr-only">B</span>
+                  <span className="theme-text-grad amp-glow-text">
+                    EAST MODE.
+                  </span>
                 </span>
               </h1>
 
@@ -68,29 +71,33 @@ export default function HomePage() {
               {/* Interactive Beast Mode Unleashed Switch (Jungle / Gorilla × Godzilla Theme) */}
               <BeastModeControls />
 
-              {/* Key Dose Pills */}
+              {/* Key Dose Pills — staggered animated box pop-in right after hero banner */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1 max-w-xl">
                 {[
                   { val: "200 mg", label: "Caffeine" },
                   { val: "3 g", label: "Beta-Alanine" },
                   { val: "2 g", label: "Creatine" },
                   { val: "30", label: "Servings" },
-                ].map((stat) => (
-                  <div
-                    key={stat.label}
-                    className="p-3 rounded-xl bg-black/55 backdrop-blur-md border transition-colors"
-                    style={{ borderColor: "var(--border-soft)" }}
-                  >
+                ].map((stat, idx) => (
+                  <HeroReveal key={stat.label} delayMs={1680 + idx * 120} variant="pop">
                     <div
-                      className="font-mono text-xl font-bold"
-                      style={{ color: "var(--accent-text)" }}
+                      className="p-3 rounded-xl bg-black/55 backdrop-blur-md border transition-colors hover:scale-[1.04]"
+                      style={{
+                        borderColor: "var(--border-soft)",
+                        boxShadow: "0 0 18px var(--accent-glow-2)",
+                      }}
                     >
-                      {stat.val}
+                      <div
+                        className="font-mono text-xl font-bold"
+                        style={{ color: "var(--accent-text)" }}
+                      >
+                        {stat.val}
+                      </div>
+                      <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-200 mt-0.5">
+                        {stat.label}
+                      </div>
                     </div>
-                    <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-200 mt-0.5">
-                      {stat.label}
-                    </div>
-                  </div>
+                  </HeroReveal>
                 ))}
               </div>
 
@@ -127,12 +134,16 @@ export default function HomePage() {
                   FSSAI {BRAND.fssai}
                 </span>
               </div>
-            </div>
+            </HeroReveal>
 
-            {/* Right: Larger Blended Multi-Rendition Tub Showcase (like before size, softly blended) */}
-            <div className="order-2 lg:col-span-5 relative flex items-center justify-center lg:justify-end">
+            {/* Right: Larger Blended Multi-Rendition Tub Showcase (slides & pops in from right at 1.75s) */}
+            <HeroReveal
+              delayMs={1750}
+              variant="slide-right"
+              className="order-2 lg:col-span-5 relative flex items-center justify-center lg:justify-end"
+            >
               <TubShowcase />
-            </div>
+            </HeroReveal>
           </div>
         </div>
       </section>
@@ -161,25 +172,32 @@ export default function HomePage() {
       {/* 3. PERFORMANCE INTENSITY METERS */}
       <section className="py-20 bg-[#050810] amp-grid-bg border-b border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <div className="max-w-2xl space-y-3">
-              <span className="text-xs font-mono font-bold uppercase tracking-[0.2em] text-sky-400">
-                Performance Profile
-              </span>
-              <h2 className="font-display text-3xl sm:text-5xl font-bold uppercase text-white tracking-tight">
-                Engineered Across 4 Training Pillars
-              </h2>
-              <p className="text-slate-400 text-base leading-relaxed">
-                No guessing how hard it hits. Here is exactly how <strong className="text-white">BEAST AMP™</strong> scores on energy, laser focus, muscle pumps, and endurance output.
-              </p>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            {/* Unobstructed Monster / Titan artwork on the LEFT */}
+            <div className="lg:col-span-5">
+              <ThemeMonsterPanel />
             </div>
-            <Link
-              href="/formula"
-              className="inline-flex items-center gap-1.5 text-sm font-bold text-sky-400 hover:text-sky-300 whitespace-nowrap"
-            >
-              <span>Deep-Dive Science</span>
-              <ArrowUpRight className="w-4 h-4" />
-            </Link>
+
+            <div className="lg:col-span-7 flex flex-col items-start justify-between gap-6">
+              <div className="max-w-2xl space-y-3">
+                <span className="text-xs font-mono font-bold uppercase tracking-[0.2em] text-sky-400">
+                  Performance Profile
+                </span>
+                <h2 className="font-display text-3xl sm:text-5xl font-bold uppercase text-white tracking-tight">
+                  Engineered Across 4 Training Pillars
+                </h2>
+                <p className="text-slate-400 text-base leading-relaxed">
+                  No guessing how hard it hits. Here is exactly how <strong className="text-white">BEAST AMP™</strong> scores on energy, laser focus, muscle pumps, and endurance output.
+                </p>
+              </div>
+              <Link
+                href="/formula"
+                className="inline-flex items-center gap-1.5 text-sm font-bold text-sky-400 hover:text-sky-300 whitespace-nowrap"
+              >
+                <span>Deep-Dive Science</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </Link>
+            </div>
           </div>
 
           <IntensityMeters />
@@ -370,7 +388,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 7. FUTURE-READY QR AUTHENTICITY VERIFICATION PREVIEW */}
+      {/* 7. QR AUTHENTICITY VERIFICATION */}
       <section className="py-20 bg-[#050810] border-b border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="relative rounded-3xl bg-gradient-to-br from-[#0b1730] via-[#070f20] to-[#050810] border border-sky-400/35 p-8 sm:p-12 overflow-hidden shadow-2xl">
@@ -380,13 +398,13 @@ export default function HomePage() {
               <div className="lg:col-span-8 space-y-5">
                 <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 text-xs font-mono font-bold uppercase tracking-wider">
                   <ShieldCheck className="w-3.5 h-3.5" />
-                  Anti-Counterfeit Readiness
+                  Anti-Counterfeit Protection
                 </span>
                 <h2 className="font-display text-3xl sm:text-5xl font-bold uppercase text-white tracking-tight">
                   Verify Your Box In Seconds
                 </h2>
                 <p className="text-base text-slate-300 leading-relaxed max-w-2xl">
-                  Fake supplements put athletes at risk. As we roll out retail boxes, every authentic <strong className="text-white">BEAST AMP™</strong> unit is designed to carry a <strong className="text-sky-300">unique serialized QR seal</strong> — scan directly with your phone camera (no app required) to confirm batch origin, NutrigenX manufacture, and repeat-scan safety.
+                  Fake supplements put athletes at risk. Every authentic <strong className="text-white">BEAST AMP™</strong> unit carries a <strong className="text-sky-300">unique serialized QR seal</strong> — scan directly with your phone camera (no app required) to confirm batch origin, NutrigenX manufacture, and repeat-scan safety.
                 </p>
                 <div className="flex flex-wrap items-center gap-3.5 pt-1">
                   <Link
@@ -394,7 +412,7 @@ export default function HomePage() {
                     className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow-lg shadow-emerald-900/40 transition-all"
                   >
                     <QrCode className="w-4 h-4" />
-                    <span>Try Verification Preview</span>
+                    <span>Verify My Product</span>
                     <ArrowRight className="w-4 h-4" />
                   </Link>
                   <Link
@@ -412,7 +430,7 @@ export default function HomePage() {
                 <div className="relative w-64 p-6 rounded-3xl bg-white text-slate-950 shadow-2xl shadow-blue-950/80 space-y-4">
                   <div className="flex items-center justify-between">
                     <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-blue-700">
-                      Seal Preview
+                      Security Seal
                     </span>
                     <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">
                       <CheckCircle2 className="w-3 h-3" />
@@ -425,7 +443,7 @@ export default function HomePage() {
                   </div>
                   <div className="text-center">
                     <div className="font-mono text-xs font-bold text-slate-900">
-                      Demo: BA-BB-2026-001
+                      12-Digit Serial Check
                     </div>
                     <div className="text-[10px] text-slate-500">
                       No app needed • {BRAND.domain}/verify

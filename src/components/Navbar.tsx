@@ -4,7 +4,6 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import BeastAmpLogo from "./BeastAmpLogo";
-import ThemeToggle from "./ThemeToggle";
 import { useTheme } from "./ThemeProvider";
 import { Menu, X, ShieldCheck, ArrowUpRight, Zap } from "lucide-react";
 
@@ -67,12 +66,12 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Main Navigation */}
-      <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[68px] flex items-center justify-between gap-3">
+      {/* Main Navigation — Clean & Uncluttered */}
+      <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[68px] flex items-center justify-between gap-4">
         <BeastAmpLogo />
 
         {/* Desktop Links */}
-        <div className="hidden lg:flex items-center gap-5 xl:gap-7">
+        <div className="hidden md:flex items-center gap-6 lg:gap-8">
           {NAV_ITEMS.map((item) => {
             const isActive =
               item.href !== "/" &&
@@ -102,14 +101,13 @@ export default function Navbar() {
           })}
         </div>
 
-        {/* Theme Switcher + Right CTA */}
-        <div className="hidden md:flex items-center gap-2.5 shrink-0">
-          <ThemeToggle />
+        {/* Single Clean Right CTA */}
+        <div className="hidden md:flex items-center shrink-0">
           <Link
             href="/#waitlist"
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl theme-cta text-xs sm:text-sm font-extrabold tracking-wide transition-all hover:scale-[1.03] active:scale-95 whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl theme-cta text-sm font-extrabold tracking-wide transition-all hover:scale-[1.03] active:scale-95 whitespace-nowrap"
           >
-            <span>Early Access</span>
+            <span>Get Early Access</span>
             <ArrowUpRight className="w-4 h-4" />
           </Link>
         </div>
@@ -128,19 +126,12 @@ export default function Navbar() {
       {/* Mobile Drawer */}
       {mobileOpen && (
         <div
-          className="md:hidden border-t px-4 pt-4 pb-6 space-y-2 shadow-2xl"
+          className="md:hidden border-t px-4 pt-3 pb-6 space-y-1.5 shadow-2xl"
           style={{
             backgroundColor: "var(--bg-alt)",
             borderColor: "var(--border-soft)",
           }}
         >
-          <div className="pb-2">
-            <div className="text-[10px] font-mono uppercase tracking-[0.2em] text-slate-400 mb-1.5 px-1">
-              Select Energy Theme
-            </div>
-            <ThemeToggle fullWidth />
-          </div>
-
           {NAV_ITEMS.map((item) => (
             <Link
               key={item.label}

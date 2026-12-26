@@ -14,6 +14,7 @@ import {
   QrCode,
 } from "lucide-react";
 import WaitlistForm from "@/components/WaitlistForm";
+import BeastBMark from "@/components/BeastBMark";
 import { BRAND, UPCOMING_FLAVORS } from "@/data/productData";
 
 export default function ShopPreviewPage() {
@@ -103,7 +104,12 @@ export default function ShopPreviewPage() {
                 </span>
               </div>
               <h2 className="font-display text-3xl sm:text-4xl font-bold uppercase text-white">
-                {BRAND.productName}
+                <span className="inline-flex items-baseline whitespace-nowrap">
+                  <BeastBMark inline className="h-[1.04em] w-auto" />
+                  <span className="sr-only">B</span>
+                  <span>EAST AMP™</span>
+                </span>{" "}
+                Pre-Workout
               </h2>
               <p className="text-sky-400 font-semibold">{BRAND.flavor}</p>
             </div>
@@ -191,7 +197,7 @@ export default function ShopPreviewPage() {
                 className="inline-flex items-center gap-1.5 text-sky-300 hover:underline font-semibold"
               >
                 <QrCode className="w-4 h-4" />
-                <span>Future QR Seal Verification</span>
+                <span>Verify Product Authenticity</span>
               </Link>
             </div>
           </div>

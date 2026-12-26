@@ -1,7 +1,8 @@
 import React, { Suspense } from "react";
 import Link from "next/link";
-import { ShieldCheck, QrCode, ArrowLeft, Smartphone, Lock, FileCheck2 } from "lucide-react";
+import { ShieldCheck, ArrowLeft, Smartphone, Lock, FileCheck2 } from "lucide-react";
 import VerifyClient from "./VerifyClient";
+import BeastBMark from "@/components/BeastBMark";
 import { BRAND } from "@/data/productData";
 
 export const metadata = {
@@ -35,11 +36,17 @@ export default function VerifyPage() {
             Verify My Product
           </h1>
           <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
-            Every genuine retail <strong className="text-white">BEAST AMP™</strong> box is designed to ship with a serialized QR security seal. Scan it with your phone camera or enter the code below to confirm authenticity in seconds.
+            Every genuine retail{" "}
+            <strong className="text-white inline-flex items-baseline whitespace-nowrap">
+              <BeastBMark inline className="h-[1.05em] w-auto" />
+              <span className="sr-only">B</span>
+              <span>EAST AMP™</span>
+            </strong>{" "}
+            box ships with a serialized QR security seal. Scan it with your phone camera or enter the 12-digit code below to confirm authenticity in seconds.
           </p>
         </div>
 
-        {/* Interactive Client */}
+        {/* Interactive Verification Form */}
         <Suspense
           fallback={
             <div className="p-10 rounded-3xl bg-[#0b1220] border border-white/10 text-center text-slate-400 font-mono text-sm">
@@ -50,23 +57,23 @@ export default function VerifyPage() {
           <VerifyClient />
         </Suspense>
 
-        {/* How QR Security Works (Ready-for-Production Architecture) */}
+        {/* How QR Security Works */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5 pt-4">
           {[
             {
               icon: Smartphone,
               title: "Zero-App Friction",
-              desc: `Point any iPhone or Android camera at the box QR seal to land directly on ${BRAND.domain}/verify?code=YOUR_SERIAL.`,
+              desc: `Point any iPhone or Android camera at the box QR seal to land directly on ${BRAND.domain}/verify?code=YOUR_CODE.`,
             },
             {
               icon: Lock,
               title: "Duplicate-Scan Protection",
-              desc: "Once linked to our live serial database, cloned stickers scanned repeatedly trigger an instant amber caution.",
+              desc: "Repeat scans of the same code trigger an instant amber caution showing when it was first verified.",
             },
             {
               icon: FileCheck2,
-              title: "Batch & Lab Traceability",
-              desc: "Displays manufacturing date, expiry, NutrigenX origin, FSSAI license, and downloadable batch lab reports.",
+              title: "Batch Traceability",
+              desc: "Confirms manufacturing date, expiry, NutrigenX origin, and FSSAI license details instantly.",
             },
           ].map((item) => {
             const Icon = item.icon;
@@ -87,15 +94,6 @@ export default function VerifyPage() {
               </div>
             );
           })}
-        </div>
-
-        {/* Subtle Developer Note for going live */}
-        <div className="p-5 rounded-2xl bg-white/[0.03] border border-white/10 text-xs text-slate-400 leading-relaxed flex items-start gap-3">
-          <QrCode className="w-5 h-5 text-sky-400 shrink-0 mt-0.5" />
-          <div>
-            <strong className="text-slate-200">Built for Seamless Future Upgrade:</strong>{" "}
-            This page is static-ready today and structured around a single resolver module (<code className="font-mono text-sky-300">src/lib/verifyProduct.ts</code>). When Batch 001 ships with printed QR stickers, swap that function to call your real serial API — zero UI redesign required.
-          </div>
         </div>
       </div>
     </div>

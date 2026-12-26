@@ -144,127 +144,6 @@ function drawMiniMonster(
   ctx.restore();
 }
 
-function drawBigMonster(
-  ctx: CanvasRenderingContext2D,
-  cx: number,
-  groundY: number,
-  dropProgress: number, // 0..1 landing
-  roarAmount: number,
-  sweepProgress: number, // -1 (not sweeping), 0..1 sweeping across slate
-  alpha: number,
-  w: number
-) {
-  if (alpha <= 0.01) return;
-  ctx.save();
-  ctx.globalAlpha = alpha;
-
-  const dropOffset = (1 - dropProgress) * -280;
-  const squash = dropProgress >= 1 ? 1 : 0.94 + dropProgress * 0.06;
-  const scale = Math.min(1.22, Math.max(0.75, w / 1150));
-
-  ctx.translate(cx, groundY + dropOffset);
-  ctx.scale(scale * (2 - squash), scale * squash);
-
-  // Outer volcanic aura
-  const aura = ctx.createRadialGradient(0, -140, 20, 0, -140, 220);
-  aura.addColorStop(0, "rgba(255, 77, 0, 0.38)");
-  aura.addColorStop(0.55, "rgba(132, 255, 0, 0.14)");
-  aura.addColorStop(1, "rgba(0, 0, 0, 0)");
-  ctx.fillStyle = aura;
-  ctx.beginPath();
-  ctx.arc(0, -140, 220, 0, Math.PI * 2);
-  ctx.fill();
-
-  // Giant Titan Torso & Shoulders
-  ctx.fillStyle = "#100604";
-  ctx.strokeStyle = "#ff4d00";
-  ctx.lineWidth = 3;
-  ctx.beginPath();
-  ctx.moveTo(-105, 0);
-  ctx.lineTo(-118, -110);
-  ctx.quadraticCurveTo(-155, -170, -115, -225); // huge left shoulder
-  ctx.lineTo(-65, -245);
-  ctx.lineTo(-42, -295); // left horn base
-  ctx.lineTo(-78, -345); // colossal left horn
-  ctx.lineTo(-22, -278);
-  ctx.lineTo(22, -278);
-  ctx.lineTo(78, -345); // colossal right horn
-  ctx.lineTo(42, -295);
-  ctx.lineTo(65, -245);
-  ctx.lineTo(115, -225); // huge right shoulder
-  ctx.quadraticCurveTo(155, -170, 118, -110);
-  ctx.lineTo(105, 0);
-  ctx.closePath();
-  ctx.fill();
-  ctx.stroke();
-
-  // Molten lava veins cracking through chest
-  ctx.strokeStyle = "#ff6a00";
-  ctx.lineWidth = 3.2;
-  ctx.shadowColor = "#ff4d00";
-  ctx.shadowBlur = 16;
-  ctx.beginPath();
-  ctx.moveTo(0, -195);
-  ctx.lineTo(-26, -150);
-  ctx.lineTo(-8, -108);
-  ctx.lineTo(-42, -55);
-  ctx.moveTo(0, -195);
-  ctx.lineTo(30, -145);
-  ctx.lineTo(12, -98);
-  ctx.lineTo(48, -50);
-  ctx.moveTo(-26, -150);
-  ctx.lineTo(30, -145);
-  ctx.stroke();
-
-  // Blazing acid-lime monster eyes
-  ctx.fillStyle = "#84ff00";
-  ctx.shadowColor = "#84ff00";
-  ctx.shadowBlur = 24;
-  ctx.beginPath();
-  ctx.moveTo(-42, -248);
-  ctx.lineTo(-10, -236);
-  ctx.lineTo(-34, -228);
-  ctx.closePath();
-  ctx.moveTo(42, -248);
-  ctx.lineTo(10, -236);
-  ctx.lineTo(34, -228);
-  ctx.closePath();
-  ctx.fill();
-
-  // Roaring Jagged Jaw
-  ctx.fillStyle = roarAmount > 0.1 ? "#ff4d00" : "#ff6a00";
-  ctx.shadowColor = "#ff4d00";
-  ctx.shadowBlur = 18 + roarAmount * 20;
-  const mouthH = 12 + roarAmount * 26;
-  ctx.beginPath();
-  ctx.roundRect(-34, -214, 68, mouthH, 6);
-  ctx.fill();
-
-  // Giant Clawed Sweep Arm (when wiping the slate)
-  if (sweepProgress >= 0 && sweepProgress <= 1) {
-    const clawX = -w * 0.72 + sweepProgress * w * 1.48;
-    ctx.save();
-    ctx.shadowColor = "#84ff00";
-    ctx.shadowBlur = 32;
-    const slashGrad = ctx.createLinearGradient(clawX - 180, -110, clawX + 30, -50);
-    slashGrad.addColorStop(0, "rgba(255, 77, 0, 0)");
-    slashGrad.addColorStop(0.55, "rgba(255, 90, 0, 0.85)");
-    slashGrad.addColorStop(1, "rgba(132, 255, 0, 0.95)");
-
-    ctx.strokeStyle = slashGrad;
-    for (let c = -1; c <= 1; c++) {
-      ctx.lineWidth = 10 - Math.abs(c) * 2;
-      ctx.beginPath();
-      ctx.moveTo(clawX - 210, -70 + c * 28);
-      ctx.quadraticCurveTo(clawX - 75, -135 + c * 24, clawX + 20, -45 + c * 28);
-      ctx.stroke();
-    }
-    ctx.restore();
-  }
-
-  ctx.restore();
-}
-
 export default function LavaMonsterStage() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
@@ -332,7 +211,7 @@ export default function LavaMonsterStage() {
       }
 
       const groundY = height - 22;
-      const titanX = width * 0.34;
+      const titanX = width * 0.48;
 
       // Micro screen-shake right after the heavy THUD
       let shakeX = 0;
@@ -398,31 +277,35 @@ export default function LavaMonsterStage() {
         spawnBurst(px, groundY - 22, 4, pick.eyeColor, "#ff9900", 95);
       }
 
-      // Compute Big Monster entrance, roar, sweep, and exit fade
+      // Compute wipe sweep timing (photorealistic Hell Monster lives in the backdrop image!)
       const dropStart = THUD_TIME - 0.34;
-      let titanAlpha = 0;
-      let dropProgress = 0;
-      let roarAmount = 0;
       let sweepProgress = -1;
 
-      if (t >= dropStart && t < CYCLE_SEC - 0.35) {
-        dropProgress = Math.min(1, (t - dropStart) / 0.34);
-        // ease-in slam
-        dropProgress = dropProgress * dropProgress;
-        if (t < WIPE_END + 0.5) {
-          titanAlpha = 0.86;
-        } else {
-          titanAlpha = 0.86 * Math.max(0, 1 - (t - (WIPE_END + 0.5)) / 1.45);
-        }
-        if (t >= THUD_TIME && t < WIPE_END) {
-          roarAmount = 0.55 + Math.sin(t * 20) * 0.45;
-        }
-        if (t >= WIPE_START && t <= WIPE_END) {
-          sweepProgress = (t - WIPE_START) / (WIPE_END - WIPE_START);
-        }
+      if (t >= WIPE_START && t <= WIPE_END) {
+        sweepProgress = (t - WIPE_START) / (WIPE_END - WIPE_START);
       }
 
-      drawBigMonster(ctx, titanX, groundY, dropProgress, roarAmount, sweepProgress, titanAlpha, width);
+      // Massive blazing claw-slash wave sweeping across the slate to wipe out the small monsters
+      if (sweepProgress >= 0 && sweepProgress <= 1) {
+        const clawX = -width * 0.1 + sweepProgress * width * 1.28;
+        ctx.save();
+        ctx.shadowColor = "#84ff00";
+        ctx.shadowBlur = 32;
+        const slashGrad = ctx.createLinearGradient(clawX - 200, groundY - 90, clawX + 30, groundY - 25);
+        slashGrad.addColorStop(0, "rgba(255, 77, 0, 0)");
+        slashGrad.addColorStop(0.55, "rgba(255, 90, 0, 0.85)");
+        slashGrad.addColorStop(1, "rgba(132, 255, 0, 0.98)");
+
+        ctx.strokeStyle = slashGrad;
+        for (let c = -1; c <= 1; c++) {
+          ctx.lineWidth = 10 - Math.abs(c) * 2;
+          ctx.beginPath();
+          ctx.moveTo(clawX - 230, groundY - 58 + c * 26);
+          ctx.quadraticCurveTo(clawX - 85, groundY - 130 + c * 22, clawX + 20, groundY - 36 + c * 26);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
 
       // Update & draw shockwaves
       for (let i = shockwaves.length - 1; i >= 0; i--) {

@@ -159,7 +159,7 @@ export default function WaitlistForm({ compact = false }: WaitlistFormProps) {
       </div>
 
       <p className="text-[11px] text-slate-400">
-        Static preview mode: saves locally in your browser during pre-launch. Connect your email marketing API (Resend / Mailchimp / Supabase) before live drop.
+        No spam — only launch alerts, early-access drops, and stock updates from {BRAND.name}{BRAND.tm}. For instant replies, ping us directly on WhatsApp.
       </p>
     </form>
   );

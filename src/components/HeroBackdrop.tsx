@@ -22,13 +22,13 @@ export default function HeroBackdrop() {
 
   return (
     <>
-      {/* Theme 1: Monster & Lava Volcanic Base (flipped so dark side sits behind right-column text) */}
+      {/* Theme 1: Colossal Well-Built Volcanic Hell Monster (framed between first and third) */}
       <img
         src="/images/hero-monster-lava.jpg"
         alt=""
         aria-hidden="true"
-        className={`absolute inset-0 w-full h-full object-cover object-center -scale-x-100 transition-opacity duration-1000 ${
-          theme === "lava" ? "opacity-65 scale-y-100" : "opacity-0 scale-y-105"
+        className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-1000 ${
+          theme === "lava" ? "opacity-92 scale-100" : "opacity-0 scale-105"
         }`}
       />
 

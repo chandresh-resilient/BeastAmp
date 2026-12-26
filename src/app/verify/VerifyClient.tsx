@@ -13,12 +13,10 @@ import {
   MessageCircle,
   Mail,
   RefreshCw,
-  Info,
   PackageCheck,
 } from "lucide-react";
 import {
   verifySerialCode,
-  isGlobalVerificationEnabled,
   type VerificationResult,
 } from "@/lib/verifyProduct";
 import { BRAND } from "@/data/productData";
@@ -30,12 +28,10 @@ export default function VerifyClient() {
   const [result, setResult] = useState<VerificationResult | null>(null);
   const [errorMsg, setErrorMsg] = useState("");
 
-  const globalLive = isGlobalVerificationEnabled();
-
   const runCheck = useCallback(async (raw: string) => {
     const trimmed = raw.trim();
     if (!trimmed) {
-      setErrorMsg("Please enter the batch or serial code printed beside your QR seal.");
+      setErrorMsg("Please enter the 12-digit code printed beside your QR seal.");
       return;
     }
     setErrorMsg("");
@@ -55,7 +51,7 @@ export default function VerifyClient() {
     }
   }, []);
 
-  // Auto-run if user arrived by scanning a QR link like /verify?code=BA-BB-2026-001
+  // Auto-run when arriving from a scanned QR code link like /verify?code=<12-digit>
   useEffect(() => {
     const qrCode = searchParams.get("code");
     if (qrCode) {
@@ -70,7 +66,7 @@ export default function VerifyClient() {
   };
 
   const reportUrl = `https://wa.me/${BRAND.phoneInternational}?text=${encodeURIComponent(
-    `ALERT — Suspected Counterfeit / Duplicate Scan Report\nCode: ${result?.code || codeInput}\nStatus Shown: ${result?.status || "unknown"}\nPlease advise on verifying my BEAST AMP tub.`
+    `ALERT — Product Verification Report\nCode: ${result?.code || codeInput}\nStatus Shown: ${result?.status || "unknown"}\nPlease advise on verifying my BEAST AMP tub.`
   )}`;
 
   const reportMail = `mailto:${BRAND.email}?subject=${encodeURIComponent(
@@ -83,15 +79,9 @@ export default function VerifyClient() {
     <div className="space-y-8">
       {/* Verification Input Card */}
       <div className="rounded-3xl bg-[#0b1220] border border-sky-400/30 p-6 sm:p-10 shadow-2xl space-y-6">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-mono font-bold">
-            <Info className="w-3.5 h-3.5" />
-            <span>
-              {globalLive
-                ? "Live Global Registry Active — Single-Scan Protection Across All Devices"
-                : "Batch 001 Local Check — Add Supabase Keys for Cross-Device Single-Scan Sync"}
-            </span>
-          </div>
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-mono font-bold">
+          <ShieldCheck className="w-3.5 h-3.5" />
+          <span>Official Batch Verification • Single-Scan Protected</span>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
@@ -99,7 +89,7 @@ export default function VerifyClient() {
             htmlFor="serial-input"
             className="block text-sm font-bold text-slate-200 uppercase tracking-wider font-mono"
           >
-            Enter Box Serial / Batch Code
+            Enter 12-Digit Auth Code
           </label>
           <div className="flex flex-col sm:flex-row gap-3">
             <div className="relative flex-1">
@@ -107,12 +97,13 @@ export default function VerifyClient() {
               <input
                 id="serial-input"
                 type="text"
+                inputMode="numeric"
                 value={codeInput}
                 onChange={(e) => {
                   setCodeInput(e.target.value.toUpperCase());
                   if (errorMsg) setErrorMsg("");
                 }}
-                placeholder="e.g. 1234 5678 9012 or BA-BB-2026-001"
+                placeholder="e.g. 1234 5678 9012"
                 className="w-full pl-12 pr-4 py-4 rounded-xl bg-[#050810] border border-white/20 text-white font-mono text-base sm:text-lg tracking-wider placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-400 focus:border-sky-400 uppercase"
               />
             </div>
@@ -140,46 +131,10 @@ export default function VerifyClient() {
               <span>{errorMsg}</span>
             </p>
           )}
+          <p className="text-xs text-slate-400">
+            Find the 12-digit code printed below the QR seal on your tub lid or outer box. Spaces are optional.
+          </p>
         </form>
-
-        {/* Interactive Demo Buttons so founders/buyers can preview all 3 UX states */}
-        <div className="pt-4 border-t border-white/10 space-y-2.5">
-          <div className="text-xs font-mono text-slate-400 uppercase tracking-wider">
-            Preview Verification States (Try a demo code):
-          </div>
-          <div className="flex flex-wrap gap-2.5">
-            <button
-              type="button"
-              onClick={() => {
-                setCodeInput("BA-BB-2026-001");
-                void runCheck("BA-BB-2026-001");
-              }}
-              className="px-3.5 py-2 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/30 text-emerald-300 text-xs font-mono font-bold transition-colors cursor-pointer"
-            >
-              ✓ Authentic: BA-BB-2026-001
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setCodeInput("BA-BB-2026-DUP");
-                void runCheck("BA-BB-2026-DUP");
-              }}
-              className="px-3.5 py-2 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/30 text-amber-300 text-xs font-mono font-bold transition-colors cursor-pointer"
-            >
-              ⚠ Repeat Scan: BA-BB-2026-DUP
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setCodeInput("FAKE-999999");
-                void runCheck("FAKE-999999");
-              }}
-              className="px-3.5 py-2 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/30 text-rose-300 text-xs font-mono font-bold transition-colors cursor-pointer"
-            >
-              ✕ Invalid: FAKE-999999
-            </button>
-          </div>
-        </div>
       </div>
 
       {/* Loading State */}
@@ -230,7 +185,7 @@ export default function VerifyClient() {
               </div>
               <div>
                 <div className="text-xs font-mono uppercase tracking-widest text-white/85">
-                  {result.isDemoPreview ? "Demo Verification Result" : "Official Verification Result"} • {result.verifiedAt}
+                  Official Verification Result • {result.verifiedAt}
                 </div>
                 <h2 className="font-display text-2xl sm:text-3xl font-bold uppercase mt-0.5">
                   {result.status === "authentic" && "Authentic Product Confirmed"}
@@ -242,22 +197,20 @@ export default function VerifyClient() {
                 </h2>
                 <p className="text-sm text-white/90 mt-1 max-w-xl">
                   {result.status === "authentic" &&
-                    (result.isDemoPreview
-                      ? `Demo scan verified for ${result.productName} (${result.flavor}).`
-                      : `First-time verified scan for authentic ${result.productName} (${result.flavor}) in our Batch 001 registry.`)}
+                    `First-time verified scan for authentic ${result.productName} (${result.flavor}).`}
                   {result.status === "warning_duplicate" &&
                     (result.previousScans === 1
                       ? `This product barcode is genuine, but the same barcode has been scanned previously only once${result.firstScannedAt ? ` (first scanned on ${result.firstScannedAt})` : ""}. If you did not scan it earlier, check the tamper seal carefully before consuming.`
                       : `This product barcode is genuine, but the same barcode has been scanned previously ${result.previousScans} times${result.firstScannedAt ? ` (first scanned on ${result.firstScannedAt})` : ""}. Please inspect your safety seal carefully before consuming.`)}
                   {result.status === "invalid" &&
-                    "This code does not match any active record in our Batch 001 registry. Do not consume until confirmed by our safety team."}
+                    "This code does not match any active record in our registry. Do not consume until confirmed by our safety team."}
                 </p>
               </div>
             </div>
 
             {result.status === "authentic" && (
               <span className="self-start sm:self-center px-3.5 py-1.5 rounded-full bg-white text-emerald-800 text-xs font-mono font-bold whitespace-nowrap shadow">
-                {result.isDemoPreview ? "Demo Authentic" : "1st Verified Scan"}
+                1st Verified Scan
               </span>
             )}
             {result.status === "warning_duplicate" && (
@@ -338,13 +291,6 @@ export default function VerifyClient() {
               </div>
             )}
 
-            {/* Local Tracking Notice when Supabase env vars are not configured yet */}
-            {result.status !== "invalid" && result.isLocalTrackingOnly && !result.isDemoPreview && (
-              <p className="text-[11px] font-mono text-slate-500 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5">
-                Note: Repeat-scan history is currently tracked on <strong>this browser/device only</strong>. Configure <code>NEXT_PUBLIC_SUPABASE_URL</code> &amp; <code>NEXT_PUBLIC_SUPABASE_ANON_KEY</code> (see <code>supabase/README.md</code>) to enable global single-scan enforcement across all phones worldwide.
-              </p>
-            )}
-
             {/* Report / Reset Actions */}
             <div className="pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
               {result.status !== "authentic" ? (
@@ -368,7 +314,7 @@ export default function VerifyClient() {
                 </div>
               ) : (
                 <p className="text-xs text-slate-500">
-                  COA / Lab test PDF link will appear here once Batch 001 testing completes.
+                  Thank you for choosing genuine {BRAND.name}{BRAND.tm} Sports Nutrition.
                 </p>
               )}
 

@@ -399,6 +399,28 @@
   animation: vignettePulse 1.8s ease-in-out infinite;
 }
 
+@keyframes electricB {
+  0%, 100% {
+    transform: translateZ(0) scale(1);
+    opacity: 1;
+  }
+  47% {
+    opacity: 1;
+  }
+  49% {
+    opacity: 0.86;
+    transform: translateZ(0) scale(1.03);
+  }
+  51% {
+    opacity: 1;
+    transform: translateZ(0) scale(1);
+  }
+}
+
+.animate-electric-b {
+  animation: electricB 3.2s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-float-tub,
   .animate-scan-line,
@@ -407,7 +429,8 @@
   .animate-pulse-slow,
   .theme-progress,
   .animate-claw-slash,
-  .beast-vignette-pulse {
+  .beast-vignette-pulse,
+  .animate-electric-b {
     animation: none;
   }
 }

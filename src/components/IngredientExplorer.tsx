@@ -306,7 +306,7 @@ export default function IngredientExplorer() {
             </div>
 
             <div className="px-6 py-4 bg-slate-50 border-t border-slate-200 text-xs text-slate-500 leading-relaxed">
-              **%RDA not established for sports-performance amino acids and stimulants. *Minor unit-typo proofing notes on pre-launch artwork (Saturated Fat &amp; Piperine per-100g units) should be finalized before commercial print. Data aligned with the flat packaging artwork.
+              **%RDA not established for sports-performance amino acids and stimulants. Values reflect the printed nutrition label on the 300 g tub.
             </div>
           </div>
 
@@ -371,7 +371,7 @@ export default function IngredientExplorer() {
                   {BRAND.productName} — Full Flat Label Artwork
                 </h3>
                 <p className="text-xs text-slate-400">
-                  Pre-launch packaging proof • Blueberry Blast™ (300 g / 30 Servings)
+                  Official Packaging Label • Blueberry Blast™ (300 g / 30 Servings)
                 </p>
               </div>
               <button

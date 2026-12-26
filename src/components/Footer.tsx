@@ -62,8 +62,8 @@ export default function Footer() {
                   className="text-slate-300 hover:text-sky-400 transition-colors inline-flex items-center gap-1.5"
                 >
                   <span>Verify My Product (QR)</span>
-                  <span className="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-300 border border-sky-400/25">
-                    Preview
+                  <span className="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-400/25">
+                    Live
                   </span>
                 </Link>
               </li>
@@ -150,7 +150,7 @@ export default function Footer() {
         {/* Legal & Disclaimer */}
         <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-500">
           <p className="max-w-3xl leading-relaxed">
-            <strong className="text-slate-400">Disclaimer:</strong> {BRAND.categoryLabel}. {BRAND.warning} *These statements apply to general adult sports nutrition use. Product packaging shown is pre-launch artwork; refer to final printed tub label for batch-specific Mfg., Exp., MRP, and Batch No.
+            <strong className="text-slate-400">Disclaimer:</strong> {BRAND.categoryLabel}. {BRAND.warning} *These statements apply to general adult sports nutrition use. Refer to the printed tub label for batch-specific Mfg., Exp., MRP, and Batch No.
           </p>
           <p className="whitespace-nowrap shrink-0 text-slate-500">
             © {new Date().getFullYear()} {BRAND.name}{BRAND.tm} Sports Nutrition •{" "}

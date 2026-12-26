@@ -36,8 +36,6 @@ export interface VerificationResult {
   previousScans: number;
   firstScannedAt?: string;
   verifiedAt: string;
-  isDemoPreview: boolean;
-  isLocalTrackingOnly: boolean;
   journey: {
     stage: string;
     detail: string;
@@ -138,7 +136,6 @@ function buildVerifiedResult(params: {
   previousScans: number;
   firstScannedAt: string;
   verifiedAt: string;
-  isLocalTrackingOnly: boolean;
 }): VerificationResult {
   const isRepeat = params.previousScans > 0;
   return {
@@ -156,8 +153,6 @@ function buildVerifiedResult(params: {
     previousScans: params.previousScans,
     firstScannedAt: params.firstScannedAt,
     verifiedAt: params.verifiedAt,
-    isDemoPreview: false,
-    isLocalTrackingOnly: params.isLocalTrackingOnly,
     journey: [
       { stage: "Raw Ingredients Verified", detail: "Open-label dosages verified to spec", completed: true },
       { stage: "Blended & Filled", detail: `Manufactured by ${BRAND.manufacturer} (${BRAND.netWeight} • 30 Servings)`, completed: true },
@@ -180,74 +175,12 @@ function buildVerifiedResult(params: {
   };
 }
 
-const DEMO_RECORDS: Record<
-  string,
-  Omit<VerificationResult, "verifiedAt" | "isDemoPreview" | "isLocalTrackingOnly">
-> = {
-  "BA-BB-2026-001": {
-    status: "authentic",
-    code: "BA-BB-2026-001",
-    productName: BRAND.productName,
-    flavor: BRAND.flavor,
-    netWeight: BRAND.netWeight,
-    batchNumber: "BA-BB-2601 (Demo)",
-    mfgDate: "Launch Batch — Pending Print",
-    expDate: "18 Months from Mfg",
-    manufacturer: BRAND.manufacturer,
-    fssai: BRAND.fssai,
-    scanCount: 1,
-    previousScans: 0,
-    journey: [
-      { stage: "Raw Ingredients Verified", detail: "Active dosages checked to spec", completed: true },
-      { stage: "Blended & Filled", detail: `Manufactured by ${BRAND.manufacturer}`, completed: true },
-      { stage: "FSSAI Compliant Label", detail: `License No. ${BRAND.fssai}`, completed: true },
-      { stage: "Sealed & Serialized", detail: "Tamper-evident cap & QR seal applied", completed: true },
-    ],
-  },
-  "BA-BB-2026-DUP": {
-    status: "warning_duplicate",
-    code: "BA-BB-2026-DUP",
-    productName: BRAND.productName,
-    flavor: BRAND.flavor,
-    netWeight: BRAND.netWeight,
-    batchNumber: "BA-BB-2601 (Demo)",
-    mfgDate: "Launch Batch — Pending Print",
-    expDate: "18 Months from Mfg",
-    manufacturer: BRAND.manufacturer,
-    fssai: BRAND.fssai,
-    scanCount: 2,
-    previousScans: 1,
-    firstScannedAt: "Earlier Today (Demo)",
-    journey: [
-      { stage: "Original Batch Registered", detail: `Manufactured by ${BRAND.manufacturer}`, completed: true },
-      { stage: "Genuine Barcode Matched", detail: "Matches an official BEAST AMP™ record", completed: true },
-      {
-        stage: "Previously Scanned Once",
-        detail: "This barcode was scanned 1 time before — verify seal integrity",
-        completed: false,
-      },
-    ],
-  },
-};
-
 export async function verifySerialCode(rawInput: string): Promise<VerificationResult> {
   const trimmed = rawInput.trim().toUpperCase();
   const compactDigits = trimmed.replace(/[\s-]+/g, "");
   const nowStr = formatIndiaTimestamp();
 
-  // 1. Keep interactive demo preview buttons working without touching the live DB
-  const demoMatch = DEMO_RECORDS[trimmed];
-  if (demoMatch) {
-    await new Promise((resolve) => setTimeout(resolve, 350));
-    return {
-      ...demoMatch,
-      verifiedAt: nowStr,
-      isDemoPreview: true,
-      isLocalTrackingOnly: false,
-    };
-  }
-
-  // 2. Real 12-digit printed QR / auth codes (with or without spaces/hyphens)
+  // Validate real 12-digit printed QR / auth codes (with or without spaces/hyphens)
   if (/^\d{12}$/.test(compactDigits) && globalThis.crypto?.subtle) {
     const hash = await sha256Hex(BATCH_001_CODE_SALT + compactDigits);
 
@@ -294,7 +227,6 @@ export async function verifySerialCode(rawInput: string): Promise<VerificationRe
           previousScans,
           firstScannedAt: formatIndiaTimestamp(data.first_scanned_at),
           verifiedAt: nowStr,
-          isLocalTrackingOnly: false,
         });
       }
 
@@ -312,13 +244,11 @@ export async function verifySerialCode(rawInput: string): Promise<VerificationRe
         scanCount: 0,
         previousScans: 0,
         verifiedAt: nowStr,
-        isDemoPreview: false,
-        isLocalTrackingOnly: false,
         journey: [],
       };
     }
 
-    // 2b. Local static fallback (until Supabase env vars are added)
+    // 2b. Local static fallback (only used if env vars are absent in local dev)
     await new Promise((resolve) => setTimeout(resolve, 400));
     const batchLabel = VALID_BATCH_001_HASHES[hash];
     if (batchLabel) {
@@ -332,12 +262,11 @@ export async function verifySerialCode(rawInput: string): Promise<VerificationRe
         previousScans,
         firstScannedAt,
         verifiedAt: nowStr,
-        isLocalTrackingOnly: true,
       });
     }
   }
 
-  // 3. Unrecognized code
+  // Unrecognized code
   return {
     status: "invalid",
     code: /^\d{12}$/.test(compactDigits) ? formatCode12(compactDigits) : trimmed || "EMPTY",
@@ -352,8 +281,6 @@ export async function verifySerialCode(rawInput: string): Promise<VerificationRe
     scanCount: 0,
     previousScans: 0,
     verifiedAt: nowStr,
-    isDemoPreview: false,
-    isLocalTrackingOnly: !isGlobalVerificationEnabled(),
     journey: [],
   };
 }

@@ -312,9 +312,9 @@ export const FAQS: FaqItem[] = [
   },
   {
     category: "Authenticity",
-    question: "How will the QR 'Verify My Product' check work?",
+    question: "How does the QR 'Verify My Product' check work?",
     answer:
-      "We are rolling out serialized anti-counterfeit QR seals on retail boxes. Scanning the QR code on your box will open our mobile-first verification page to confirm authentic NutrigenX manufacturing, batch/expiry details, and flag duplicate scans instantly. You can preview the interactive verification experience on our Verify Product page right now.",
+      "Every retail tub carries a serialized anti-counterfeit QR seal. Scanning the QR code or entering the 12-digit auth code on beastamp.in/verify confirms authentic NutrigenX manufacturing, batch/expiry details, and flags duplicate scans instantly.",
   },
   {
     category: "Ordering",
