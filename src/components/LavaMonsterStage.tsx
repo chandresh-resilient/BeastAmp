@@ -213,14 +213,9 @@ export default function LavaMonsterStage() {
       const groundY = height - 22;
       const titanX = width * 0.48;
 
-      // Micro screen-shake right after the heavy THUD
-      let shakeX = 0;
-      let shakeY = 0;
-      if (t >= THUD_TIME && t < THUD_TIME + 0.55) {
-        const decay = 1 - (t - THUD_TIME) / 0.55;
-        shakeX = (Math.random() - 0.5) * 14 * decay;
-        shakeY = (Math.random() - 0.5) * 10 * decay;
-      }
+      // Smooth shock-free pulse wave (no harsh screen shake)
+      const shakeX = 0;
+      const shakeY = 0;
 
       // Trigger THUD explosion once per loop
       if (!didThud && t >= THUD_TIME) {

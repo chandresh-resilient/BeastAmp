@@ -42,6 +42,7 @@ interface ThemeContextValue {
   meta: ThemeMeta;
   beastMode: boolean;
   beastBurstKey: number;
+  themeTransitionKey: number;
   setTheme: (next: ThemeId) => void;
   toggleTheme: () => void;
   toggleBeastMode: () => void;
@@ -52,6 +53,7 @@ const ThemeContext = createContext<ThemeContextValue>({
   meta: THEMES.lava,
   beastMode: false,
   beastBurstKey: 0,
+  themeTransitionKey: 0,
   setTheme: () => {},
   toggleTheme: () => {},
   toggleBeastMode: () => {},
@@ -61,6 +63,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setThemeState] = useState<ThemeId>("lava");
   const [beastMode, setBeastMode] = useState(false);
   const [beastBurstKey, setBeastBurstKey] = useState(0);
+  const [themeTransitionKey, setThemeTransitionKey] = useState(0);
 
   useEffect(() => {
     try {
@@ -84,7 +87,12 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   }, [theme, beastMode]);
 
   const setTheme = useCallback((next: ThemeId) => {
-    setThemeState(next);
+    setThemeState((prev) => {
+      if (prev !== next) {
+        setThemeTransitionKey((k) => k + 1);
+      }
+      return next;
+    });
     document.documentElement.setAttribute("data-theme", next);
     if (next !== "apex") {
       setBeastMode(false);
@@ -117,6 +125,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
         meta: THEMES[theme],
         beastMode: theme === "apex" && beastMode,
         beastBurstKey,
+        themeTransitionKey,
         setTheme,
         toggleTheme,
         toggleBeastMode,

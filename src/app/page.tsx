@@ -79,7 +79,7 @@ export default function HomePage() {
                   { val: "2 g", label: "Creatine" },
                   { val: "30", label: "Servings" },
                 ].map((stat, idx) => (
-                  <HeroReveal key={stat.label} delayMs={1680 + idx * 120} variant="pop">
+                  <HeroReveal key={stat.label} delayMs={1650 + idx * 110} variant="pop">
                     <div
                       className="p-3 rounded-xl bg-black/55 backdrop-blur-md border transition-colors hover:scale-[1.04]"
                       style={{

@@ -421,6 +421,21 @@
   animation: electricB 3.2s ease-in-out infinite;
 }
 
+@keyframes sceneFadeIn {
+  0% {
+    opacity: 0;
+    transform: scale(1.045);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-scene-fade-in {
+  animation: sceneFadeIn 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-float-tub,
   .animate-scan-line,
@@ -430,7 +445,8 @@
   .theme-progress,
   .animate-claw-slash,
   .beast-vignette-pulse,
-  .animate-electric-b {
+  .animate-electric-b,
+  .animate-scene-fade-in {
     animation: none;
   }
 }

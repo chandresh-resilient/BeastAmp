@@ -1,22 +1,23 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { useTheme } from "./ThemeProvider";
 
 type RevealVariant = "lift" | "slide-right" | "pop";
 
 interface HeroRevealProps {
   children: React.ReactNode;
-  /** Delay in ms before the element animates in (default 1500ms) */
+  /** Delay in ms before the element smoothly fades in (default 1500ms) */
   delayMs?: number;
-  /** Entrance animation style */
+  /** Gentle entrance animation style */
   variant?: RevealVariant;
   className?: string;
 }
 
 const HIDDEN_CLASSES: Record<RevealVariant, string> = {
-  lift: "opacity-0 translate-y-10 scale-[0.94]",
-  "slide-right": "opacity-0 translate-x-12 scale-[0.9]",
-  pop: "opacity-0 translate-y-6 scale-75",
+  lift: "opacity-0 translate-y-4 scale-[0.985]",
+  "slide-right": "opacity-0 translate-x-6 scale-[0.98]",
+  pop: "opacity-0 translate-y-3 scale-95",
 };
 
 const VISIBLE_CLASSES: Record<RevealVariant, string> = {
@@ -26,8 +27,9 @@ const VISIBLE_CLASSES: Record<RevealVariant, string> = {
 };
 
 /**
- * Lets visitors soak in the full animated background stage first,
- * then brings in hero boxes and the tub showcase with snappy spring animations.
+ * Smooth, shock-free reveal that replays on initial load AND on every theme switch:
+ * - 0.0s–1.5s: Base lava/jungle scene loads & monster/titans slowly fade in
+ * - 1.5s–3.0s: Banner, dose boxes, and tub showcase gently fade in over 1.5s
  */
 export default function HeroReveal({
   children,
@@ -35,6 +37,7 @@ export default function HeroReveal({
   variant = "lift",
   className = "",
 }: HeroRevealProps) {
+  const { themeTransitionKey } = useTheme();
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -44,16 +47,17 @@ export default function HeroReveal({
       return;
     }
 
+    setVisible(false);
     const timer = window.setTimeout(() => {
       setVisible(true);
     }, delayMs);
 
     return () => window.clearTimeout(timer);
-  }, [delayMs]);
+  }, [delayMs, themeTransitionKey]);
 
   return (
     <div
-      className={`transition-all duration-700 ease-[cubic-bezier(0.22,1.25,0.36,1)] will-change-transform ${
+      className={`transition-all duration-[1500ms] ease-out will-change-transform ${
         visible ? VISIBLE_CLASSES[variant] : `${HIDDEN_CLASSES[variant]} pointer-events-none`
       } ${className}`}
     >
