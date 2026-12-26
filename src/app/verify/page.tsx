@@ -2,11 +2,15 @@ import React, { Suspense } from "react";
 import Link from "next/link";
 import { ShieldCheck, QrCode, ArrowLeft, Smartphone, Lock, FileCheck2 } from "lucide-react";
 import VerifyClient from "./VerifyClient";
+import { BRAND } from "@/data/productData";
 
 export const metadata = {
   title: "Verify My Product | QR Authenticity Check | BEAST AMP™",
   description:
     "Verify the authenticity of your BEAST AMP™ Pre-Workout tub by entering the serial code or scanning the QR seal on the box. Zero app download required.",
+  alternates: {
+    canonical: "/verify",
+  },
 };
 
 export default function VerifyPage() {
@@ -52,7 +56,7 @@ export default function VerifyPage() {
             {
               icon: Smartphone,
               title: "Zero-App Friction",
-              desc: "Point any iPhone or Android camera at the box QR seal to land directly on /verify?code=YOUR_SERIAL.",
+              desc: `Point any iPhone or Android camera at the box QR seal to land directly on ${BRAND.domain}/verify?code=YOUR_SERIAL.`,
             },
             {
               icon: Lock,

@@ -153,7 +153,13 @@ export default function Footer() {
             <strong className="text-slate-400">Disclaimer:</strong> {BRAND.categoryLabel}. {BRAND.warning} *These statements apply to general adult sports nutrition use. Product packaging shown is pre-launch artwork; refer to final printed tub label for batch-specific Mfg., Exp., MRP, and Batch No.
           </p>
           <p className="whitespace-nowrap shrink-0 text-slate-500">
-            © {new Date().getFullYear()} {BRAND.name}{BRAND.tm} Sports Nutrition
+            © {new Date().getFullYear()} {BRAND.name}{BRAND.tm} Sports Nutrition •{" "}
+            <a
+              href={BRAND.siteUrl}
+              className="hover:text-sky-400 transition-colors"
+            >
+              {BRAND.domain}
+            </a>
           </p>
         </div>
       </div>

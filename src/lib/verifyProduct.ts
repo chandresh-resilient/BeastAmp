@@ -12,7 +12,7 @@
  *    call pointing to your API endpoint (or switch Next.js output mode from
  *    `'export'` to a server/edge runtime, or call an external Worker/API).
  * 3. Point your printed box QR codes to:
- *    https://your-domain.com/verify?code=<UNIQUE_SERIAL_CODE>
+ *    https://beastamp.in/verify?code=<UNIQUE_SERIAL_CODE>
  */
 
 import { BRAND } from "@/data/productData";

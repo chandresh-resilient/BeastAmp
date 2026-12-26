@@ -50,7 +50,7 @@ export default function IntensityMeters() {
               </div>
               <div className="w-full h-2.5 rounded-full bg-slate-800/90 overflow-hidden p-[1px]">
                 <div
-                  className="h-full rounded-full bg-gradient-to-r from-blue-600 via-sky-400 to-cyan-300 transition-all duration-700"
+                  className="h-full rounded-full theme-bar transition-all duration-700"
                   style={{ width: `${pct}%` }}
                 />
               </div>

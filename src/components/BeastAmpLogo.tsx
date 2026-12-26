@@ -20,13 +20,20 @@ export default function BeastAmpLogo({
       className={`inline-flex items-center gap-2.5 group whitespace-nowrap shrink-0 ${className}`}
       aria-label="BEAST AMP Home"
     >
-      {/* Sharp Lightning-B Emblem echoing the actual tub artwork */}
-      <div className="relative w-10 h-10 flex items-center justify-center rounded-xl bg-gradient-to-br from-[#0B1220] to-[#050810] border border-sky-400/40 shadow-md shadow-blue-500/25 group-hover:scale-105 group-hover:border-sky-300 transition-all duration-200 shrink-0">
+      {/* Sharp Lightning-B Emblem echoing the tub artwork & syncing with active energy theme */}
+      <div
+        className="relative w-10 h-10 flex items-center justify-center rounded-xl border shadow-md group-hover:scale-105 transition-all duration-200 shrink-0"
+        style={{
+          background: "linear-gradient(135deg, var(--bg-card), var(--bg-main))",
+          borderColor: "var(--border-accent)",
+          boxShadow: "0 0 18px var(--accent-glow-2)",
+        }}
+      >
         <svg viewBox="0 0 36 36" fill="none" className="w-7 h-7" aria-hidden="true">
           <path
             d="M11 6H22.5L29 10.5L23.5 17.5L28 22L21.5 30H9L12.5 22.5L8 20L11 6Z"
             fill="#0F172A"
-            stroke="#38BDF8"
+            style={{ stroke: "var(--accent-secondary)" }}
             strokeWidth="1.75"
             strokeLinejoin="round"
           />
@@ -37,8 +44,8 @@ export default function BeastAmpLogo({
           <defs>
             <linearGradient id="beast-bolt-grad" x1="14" y1="5" x2="24" y2="30" gradientUnits="userSpaceOnUse">
               <stop stopColor="#FFFFFF" />
-              <stop offset="0.45" stopColor="#38BDF8" />
-              <stop offset="1" stopColor="#0066FF" />
+              <stop offset="0.45" style={{ stopColor: "var(--accent-secondary)" }} />
+              <stop offset="1" style={{ stopColor: "var(--accent-primary)" }} />
             </linearGradient>
           </defs>
         </svg>
@@ -54,10 +61,13 @@ export default function BeastAmpLogo({
           >
             BEAST
           </span>
-          <span className="text-2xl font-black uppercase text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-blue-500 to-blue-400">
+          <span className="text-2xl font-black uppercase theme-text-grad">
             AMP
           </span>
-          <span className="text-[10px] font-bold not-italic text-sky-400 -translate-y-2">
+          <span
+            className="text-[10px] font-bold not-italic -translate-y-2"
+            style={{ color: "var(--accent-secondary)" }}
+          >
             ™
           </span>
         </div>

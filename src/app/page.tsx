@@ -19,6 +19,10 @@ import IntensityMeters from "@/components/IntensityMeters";
 import IngredientExplorer from "@/components/IngredientExplorer";
 import WaitlistForm from "@/components/WaitlistForm";
 import FaqAccordion from "@/components/FaqAccordion";
+import HeroBackdrop from "@/components/HeroBackdrop";
+import TubShowcase from "@/components/TubShowcase";
+import ThemeToggle from "@/components/ThemeToggle";
+import BeastModeControls from "@/components/BeastModeControls";
 import { BRAND, USAGE_STEPS, UPCOMING_FLAVORS } from "@/data/productData";
 
 export default function HomePage() {
@@ -26,38 +30,43 @@ export default function HomePage() {
     <div className="flex flex-col">
       {/* 1. HERO SECTION */}
       <section className="relative overflow-hidden bg-[#050810] border-b border-white/10">
-        {/* Background Atmospheric Image + Gradient Scrims */}
-        <img
-          src="/images/hero-gym.jpg"
-          alt=""
-          aria-hidden="true"
-          className="absolute inset-0 w-full h-full object-cover object-center opacity-50"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#050810] via-[#050810]/85 to-[#050810]/55" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#050810] via-transparent to-[#050810]/40" />
-        <div className="absolute -top-32 right-1/4 w-[520px] h-[520px] rounded-full bg-blue-600/20 blur-[120px] pointer-events-none" />
+        {/* Dual-Theme Animated Atmospheric Backdrop + Rising Embers */}
+        <HeroBackdrop />
 
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-20 lg:pt-20 lg:pb-24">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            {/* Left Copy */}
-            <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-500/15 border border-sky-400/35 text-sky-300 text-xs font-mono font-bold uppercase tracking-[0.16em]">
-                <Zap className="w-3.5 h-3.5 text-sky-400" />
-                <span>Launch Edition • {BRAND.flavor}</span>
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-16 lg:pt-16 lg:pb-22">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 items-center">
+            {/* Left: Crisp Readable Hero Copy sitting over the open LEFT-side Gorilla vs Godzilla / Lava Titan animation */}
+            <div className="order-1 lg:col-span-7 space-y-6 rounded-3xl lg:p-8 lg:bg-black/38 lg:backdrop-blur-[6px] lg:border lg:border-white/10 lg:shadow-2xl">
+              <div className="flex flex-wrap items-center gap-3">
+                <div
+                  className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border text-xs font-mono font-bold uppercase tracking-[0.16em] backdrop-blur-md"
+                  style={{
+                    backgroundColor: "color-mix(in srgb, var(--accent-primary) 18%, transparent)",
+                    borderColor: "var(--border-accent)",
+                    color: "var(--accent-text)",
+                  }}
+                >
+                  <Zap className="w-3.5 h-3.5" style={{ color: "var(--accent-secondary)" }} />
+                  <span>Turn On Beast Mode • {BRAND.flavor}</span>
+                </div>
+                <div className="md:hidden">
+                  <ThemeToggle />
+                </div>
               </div>
 
-              <h1 className="font-display text-5xl sm:text-6xl lg:text-7xl font-bold uppercase tracking-tight leading-[0.98] text-white">
-                Ignite.{" "}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-300 via-blue-400 to-blue-600 amp-glow-text">
-                  Lock In.
+              <h1 className="font-display text-5xl sm:text-6xl lg:text-7xl font-bold uppercase tracking-tight leading-[0.95] text-white drop-shadow-[0_4px_18px_rgba(0,0,0,0.9)]">
+                Turn On{" "}
+                <span className="theme-text-grad amp-glow-text">
+                  Beast Mode.
                 </span>
-                <br />
-                Dominate.
               </h1>
 
-              <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-xl">
+              <p className="text-base sm:text-lg text-slate-100 leading-relaxed max-w-xl drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
                 {BRAND.description} Built on a <strong className="text-white">100% transparent open label</strong> — zero proprietary blends, zero added sugar, and dialed-in clinical performance actives.
               </p>
+
+              {/* Interactive Beast Mode Unleashed Switch (Jungle / Gorilla × Godzilla Theme) */}
+              <BeastModeControls />
 
               {/* Key Dose Pills */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1 max-w-xl">
@@ -69,12 +78,16 @@ export default function HomePage() {
                 ].map((stat) => (
                   <div
                     key={stat.label}
-                    className="p-3 rounded-xl bg-white/[0.04] backdrop-blur-sm border border-white/10"
+                    className="p-3 rounded-xl bg-black/55 backdrop-blur-md border transition-colors"
+                    style={{ borderColor: "var(--border-soft)" }}
                   >
-                    <div className="font-mono text-xl font-bold text-sky-300">
+                    <div
+                      className="font-mono text-xl font-bold"
+                      style={{ color: "var(--accent-text)" }}
+                    >
                       {stat.val}
                     </div>
-                    <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mt-0.5">
+                    <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-200 mt-0.5">
                       {stat.label}
                     </div>
                   </div>
@@ -85,7 +98,7 @@ export default function HomePage() {
               <div className="flex flex-wrap items-center gap-3.5 pt-2">
                 <Link
                   href="#nutrition"
-                  className="inline-flex items-center gap-2 px-7 py-4 rounded-xl bg-gradient-to-r from-blue-600 to-sky-500 hover:from-blue-500 hover:to-sky-400 text-white font-bold text-sm sm:text-base shadow-xl shadow-blue-600/35 transition-all hover:scale-[1.02] active:scale-95"
+                  className="inline-flex items-center gap-2 px-7 py-4 rounded-xl theme-cta font-extrabold text-sm sm:text-base transition-all hover:scale-[1.03] active:scale-95"
                 >
                   <FlaskConical className="w-4 h-4" />
                   <span>Explore The Formula</span>
@@ -93,14 +106,14 @@ export default function HomePage() {
                 </Link>
                 <Link
                   href="/verify"
-                  className="inline-flex items-center gap-2 px-6 py-4 rounded-xl bg-white/5 hover:bg-white/10 text-white border border-white/20 hover:border-sky-400/50 font-bold text-sm sm:text-base transition-all"
+                  className="inline-flex items-center gap-2 px-6 py-4 rounded-xl bg-black/55 hover:bg-white/10 text-white border border-white/25 hover:border-white/50 font-bold text-sm sm:text-base transition-all backdrop-blur-md"
                 >
-                  <QrCode className="w-4 h-4 text-sky-400" />
-                  <span>Verify Product (Preview)</span>
+                  <QrCode className="w-4 h-4" style={{ color: "var(--accent-secondary)" }} />
+                  <span>Verify Product</span>
                 </Link>
               </div>
 
-              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-2 text-xs text-slate-400 font-medium">
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-2 text-xs text-slate-200 font-medium">
                 <span className="inline-flex items-center gap-1.5">
                   <CheckCircle2 className="w-4 h-4 text-emerald-400" />
                   0 mg Added Sugar
@@ -110,38 +123,15 @@ export default function HomePage() {
                   Manufactured by {BRAND.manufacturer}
                 </span>
                 <span className="inline-flex items-center gap-1.5 font-mono">
-                  <ShieldCheck className="w-4 h-4 text-sky-400" />
+                  <ShieldCheck className="w-4 h-4" style={{ color: "var(--accent-secondary)" }} />
                   FSSAI {BRAND.fssai}
                 </span>
               </div>
             </div>
 
-            {/* Right Product Showcase */}
-            <div className="lg:col-span-5 relative flex items-center justify-center">
-              <div className="absolute inset-0 bg-radial from-blue-500/30 via-sky-500/10 to-transparent blur-3xl rounded-full pointer-events-none" />
-              <div className="relative animate-float-tub w-full max-w-[460px]">
-                <div className="rounded-3xl overflow-hidden border border-sky-400/30 amp-glow bg-[#0b1220]">
-                  <img
-                    src="/images/beastamp-tub.jpeg"
-                    alt="BEAST AMP Pre-Workout Blueberry Blast 300g Tub"
-                    className="w-full h-auto block"
-                  />
-                </div>
-                {/* Floating Spec Chip */}
-                <div className="hidden sm:flex items-center gap-2.5 absolute -bottom-4 -left-4 px-4 py-2.5 rounded-2xl bg-[#070f20]/95 backdrop-blur-md border border-sky-400/35 shadow-2xl">
-                  <div className="w-9 h-9 rounded-xl bg-sky-500/20 flex items-center justify-center text-sky-400">
-                    <Sparkles className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <div className="text-xs font-bold text-white leading-tight">
-                      100% Open Label
-                    </div>
-                    <div className="text-[11px] font-mono text-sky-300">
-                      Net Wt. 300 g • 10 g Scoop
-                    </div>
-                  </div>
-                </div>
-              </div>
+            {/* Right: Larger Blended Multi-Rendition Tub Showcase (like before size, softly blended) */}
+            <div className="order-2 lg:col-span-5 relative flex items-center justify-center lg:justify-end">
+              <TubShowcase />
             </div>
           </div>
         </div>
@@ -438,7 +428,7 @@ export default function HomePage() {
                       Demo: BA-BB-2026-001
                     </div>
                     <div className="text-[10px] text-slate-500">
-                      No app needed • Instant mobile check
+                      No app needed • {BRAND.domain}/verify
                     </div>
                   </div>
                 </div>

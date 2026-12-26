@@ -9,6 +9,9 @@ export const metadata = {
   title: "Full Formula & Nutrition Facts | BEAST AMP™ Pre-Workout",
   description:
     "Inspect every milligram in BEAST AMP™ Blueberry Blast™ Pre-Workout: 3 g Beta-Alanine, 2 g Creatine Monohydrate, 2 g L-Arginine, 1 g L-Citrulline Malate, 200 mg Caffeine, 14 mg Vitamin B3, and 5 mg Piperine.",
+  alternates: {
+    canonical: "/formula",
+  },
 };
 
 export default function FormulaPage() {

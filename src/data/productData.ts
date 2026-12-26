@@ -52,6 +52,8 @@ export const BRAND = {
   fssai: "22726669000406",
   phone: "7307809192",
   phoneInternational: "917307809192",
+  domain: "beastamp.in",
+  siteUrl: "https://beastamp.in",
   email: "care.beastampsupplements@gmail.com",
   instagram: "beastamp.official",
   instagramUrl: "https://instagram.com/beastamp.official",
