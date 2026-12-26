@@ -1,0 +1,15 @@
+Audio Credits
+=============
+
+- monster-roar.mp3 ("Giant monster roar")
+  Source: https://mixkit.co/free-sound-effects/roar/
+  License: Mixkit Sound Effects Free License (commercial use allowed, no attribution required)
+
+- jungle-rain-thunder.mp3
+  Source: https://commons.wikimedia.org/wiki/File:Rain_and_thunder.ogg
+  License: Public Domain
+
+- thunderclap.mp3
+  Source: https://commons.wikimedia.org/wiki/File:Nosferatu_thunderclap_-_Richard_Humphries.wav
+  Author: Richard Humphries
+  License: CC BY 4.0

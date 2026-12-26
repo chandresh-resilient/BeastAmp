@@ -25,15 +25,21 @@ import BeastModeControls from "@/components/BeastModeControls";
 import BeastBMark from "@/components/BeastBMark";
 import HeroReveal from "@/components/HeroReveal";
 import ThemeMonsterPanel from "@/components/ThemeMonsterPanel";
+import HeroAudio from "@/components/HeroAudio";
 import { BRAND, USAGE_STEPS, UPCOMING_FLAVORS } from "@/data/productData";
 
 export default function HomePage() {
   return (
     <div className="flex flex-col">
       {/* 1. HERO SECTION */}
-      <section className="relative overflow-hidden bg-[#050810] border-b border-white/10 min-h-[600px] lg:min-h-[680px] flex items-center">
+      <section
+        id="hero-top"
+        className="relative overflow-hidden bg-[#050810] border-b border-white/10 min-h-[600px] lg:min-h-[680px] flex items-center"
+      >
         {/* Dual-Theme Animated Atmospheric Backdrop + Rising Embers */}
         <HeroBackdrop />
+        {/* Theme-Matched Ambient Audio Toggle (Top Section Only) */}
+        <HeroAudio />
 
         <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-16 lg:pt-16 lg:pb-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 items-center">

@@ -239,6 +239,8 @@ export default function LavaMonsterStage() {
           width: 4,
         });
         spawnBurst(titanX, groundY - 12, 34, "#ff6a00", "#84ff00", 340);
+        // Sync roaring monster / wolf sound directly to the Hell Monster stomp
+        window.dispatchEvent(new CustomEvent("beastamp:monster-roar"));
       }
 
       ctx.clearRect(0, 0, width, height);

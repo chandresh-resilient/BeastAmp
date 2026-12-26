@@ -290,6 +290,11 @@ export default function LightningStage({
         color,
       });
       flashAlpha = isBeast ? 0.32 : 0.22;
+
+      // Sync audio thunder/crack directly to the exact visual lightning strike
+      window.dispatchEvent(
+        new CustomEvent("beastamp:lightning", { detail: { beastMode: isBeast } })
+      );
     };
 
     const renderFrame = (now: number) => {
