@@ -72,9 +72,9 @@ export default function VerifyClient() {
       {/* Verification Input Card */}
       <div className="rounded-3xl bg-[#0b1220] border border-sky-400/30 p-6 sm:p-10 shadow-2xl space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-mono font-bold">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-mono font-bold">
             <Info className="w-3.5 h-3.5" />
-            <span>Preview Mode — Live QR Serial Database Launches With Batch 001</span>
+            <span>Batch 001 QR Codes Active — Enter 12-Digit Code (Spaces Optional) or Scan Sticker</span>
           </div>
         </div>
 
@@ -96,7 +96,7 @@ export default function VerifyClient() {
                   setCodeInput(e.target.value.toUpperCase());
                   if (errorMsg) setErrorMsg("");
                 }}
-                placeholder="e.g. BA-BB-2026-001"
+                placeholder="e.g. 1234 5678 9012 or BA-BB-2026-001"
                 className="w-full pl-12 pr-4 py-4 rounded-xl bg-[#050810] border border-white/20 text-white font-mono text-base sm:text-lg tracking-wider placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-400 focus:border-sky-400 uppercase"
               />
             </div>
@@ -214,7 +214,7 @@ export default function VerifyClient() {
               </div>
               <div>
                 <div className="text-xs font-mono uppercase tracking-widest text-white/85">
-                  Demo Verification Result • {result.verifiedAt}
+                  {result.isDemoPreview ? "Demo Verification Result" : "Official Verification Result"} • {result.verifiedAt}
                 </div>
                 <h2 className="font-display text-2xl sm:text-3xl font-bold uppercase mt-0.5">
                   {result.status === "authentic" && "Authentic Product Confirmed"}
@@ -223,19 +223,21 @@ export default function VerifyClient() {
                   {result.status === "invalid" && "Warning: Code Not Recognized"}
                 </h2>
                 <p className="text-sm text-white/90 mt-1 max-w-xl">
-                  {result.status === "authentic" &&
-                    `First-time scan verified for ${result.productName} (${result.flavor}).`}
-                  {result.status === "warning_duplicate" &&
-                    `This code has been checked ${result.scanCount} times. Please inspect your safety seal carefully before consuming.`}
-                  {result.status === "invalid" &&
-                    "This code does not match any active record in our preview registry. Do not consume until confirmed by our safety team."}
+                {result.status === "authentic" &&
+                  (result.isDemoPreview
+                    ? `Demo scan verified for ${result.productName} (${result.flavor}).`
+                    : `Authentic ${result.productName} (${result.flavor}) confirmed in our Batch 001 registry.`)}
+                {result.status === "warning_duplicate" &&
+                  `This code has been checked ${result.scanCount} times. Please inspect your safety seal carefully before consuming.`}
+                {result.status === "invalid" &&
+                  "This code does not match any active record in our Batch 001 registry. Do not consume until confirmed by our safety team."}
                 </p>
               </div>
             </div>
 
             {result.status === "authentic" && (
               <span className="self-start sm:self-center px-3.5 py-1.5 rounded-full bg-white text-emerald-800 text-xs font-mono font-bold whitespace-nowrap shadow">
-                1st Verified Scan
+                {result.isDemoPreview ? "Demo Authentic" : "Verified Genuine"}
               </span>
             )}
           </div>
@@ -248,6 +250,7 @@ export default function VerifyClient() {
                 { label: "Product", value: result.productName },
                 { label: "Flavor", value: result.flavor },
                 { label: "Batch No.", value: result.batchNumber, mono: true },
+                { label: "Mfd / Exp", value: `${result.mfgDate} / ${result.expDate}`, mono: true },
                 { label: "Manufacturer", value: result.manufacturer },
                 { label: "FSSAI License", value: result.fssai, mono: true },
               ].map((row) => (
